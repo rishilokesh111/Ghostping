@@ -1,0 +1,22 @@
+[
+  {
+    "_id": "6a2bf1407a0f0b6060ea7bd2",
+    "conversationId": "6a2bf1357a0f0b6060ea7bbc",
+    "senderPin": "VABR-PDL7",
+    "text": "G3SvG2rYND8ydr0HHDTiegyuCcCAIw+efbgfhpgkFwBv4U9ApNo6uVefkT+jfWSF0j1Dod4T",
+    "iv": "0+lT+zY7lIcWGhH5",
+    "encrypted": true,
+    "timestamp": "2026-06-12T11:45:04.699Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a2c055af3d028562362846b",
+    "conversationId": "6a2c0553f3d0285623628455",
+    "senderPin": "ACX6-ZG48",
+    "text": "kV+IjvGfZ7Mqp7boAFD5rPnz",
+    "iv": "NOe5Yd1FTaM6MeG3",
+    "encrypted": true,
+    "timestamp": "2026-06-12T13:10:50.125Z",
+    "__v": 0
+  }
+]

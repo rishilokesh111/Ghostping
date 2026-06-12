@@ -1,0 +1,38 @@
+{
+  "userProfile": {
+    "displayName": "Rahul",
+    "pin": "ACX6-ZG48",
+    "recoveryMnemonic": "palace river palace future brave ocean winter cherry island future apple doctor",
+    "publicKey": "{\"crv\":\"P-256\",\"ext\":true,\"key_ops\":[],\"kty\":\"EC\",\"x\":\"GH96OEHhg57BbeFQyp6KpgmJefLKjdJ-pzu7OQzSeMk\",\"y\":\"vg3O4HZo3o_23B6bUJ-QvNgwhxdt4xOqD2jY6xfAVis\"}",
+    "createdAt": "2026-06-12T12:29:49.540Z"
+  },
+  "chatsCount": 1,
+  "chats": [
+    {
+      "conversationId": "6a2c0553f3d0285623628455",
+      "type": "personal",
+      "name": null,
+      "participants": [
+        "ACX6-ZG48",
+        "FXMU-F73B"
+      ],
+      "peers": [
+        {
+          "_id": "6a2bfa91a9ce045c0e0db172",
+          "displayName": "Rishi",
+          "pin": "FXMU-F73B"
+        }
+      ],
+      "messages": [
+        {
+          "messageId": "6a2c055af3d028562362846b",
+          "senderPin": "ACX6-ZG48",
+          "text": "kV+IjvGfZ7Mqp7boAFD5rPnz",
+          "iv": "NOe5Yd1FTaM6MeG3",
+          "encrypted": true,
+          "timestamp": "2026-06-12T13:10:50.125Z"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="OmniChat - The ultimate fusion of WhatsApp and Telegram features. Premium communication client.">
+    <title>OmniChat — WhatsApp & Telegram Fusion</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="theme-teleblue">
+    <div class="app-container" id="appContainer">
+        
+        <!-- Left Sidebar Section -->
+        <aside class="sidebar">
+            <!-- Sidebar Header -->
+            <div class="sidebar-header">
+                <button class="profile-switcher" onclick="toggleSettingsDrawer()">
+                    <div class="avatar-placeholder" id="myProfileAvatar">R</div>
+                    <div class="profile-info">
+                        <div class="profile-name" id="myProfileName">Rishi <svg viewBox="0 0 24 24" width="12" height="12"><path fill="currentColor" d="M7 10l5 5 5-5z"/></svg></div>
+                        <div class="profile-role" id="myProfileStatus">Online</div>
+                    </div>
+                </button>
+                <div class="header-actions">
+                    <button class="btn-icon" onclick="openStoryUploader()" title="Add Story/Status">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm5 11h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg>
+                    </button>
+                    <button class="btn-icon" onclick="toggleSettingsDrawer()" title="Settings & Themes">
+                        <svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- WhatsApp Stories Status Bar -->
+            <div class="stories-container" id="storiesContainer">
+                <!-- My Story -->
+                <div class="story-item my-story" onclick="openStory('rishi')">
+                    <div class="story-avatar-wrapper">
+                        <div class="avatar-placeholder" style="background:#2481cc; width:100%; height:100%;">R</div>
+                    </div>
+                    <span class="story-name">My Status</span>
+                    <span class="add-story-badge">+</span>
+                </div>
+                <!-- Other stories dynamically loaded -->
+            </div>
+
+            <!-- Search Area -->
+            <div class="search-container">
+                <div class="search-box">
+                    <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+                    <input type="text" id="searchInput" placeholder="Search chats, groups, channels..." oninput="handleSearch()">
+                </div>
+            </div>
+
+            <!-- Telegram Folders/Tabs -->
+            <div class="folders-container" id="foldersContainer">
+                <button class="folder-tab active" onclick="switchFolder('all')">All</button>
+                <button class="folder-tab" onclick="switchFolder('personal')">Personal</button>
+                <button class="folder-tab" onclick="switchFolder('group')">Groups</button>
+                <button class="folder-tab" onclick="switchFolder('channel')">Channels</button>
+                <button class="folder-tab" onclick="switchFolder('bot')">Bots</button>
+            </div>
+
+            <!-- Chat List -->
+            <div class="chat-list" id="chatList">
+                <!-- Dynamically loaded chat items -->
+            </div>
+        </aside>
+
+        <!-- Right Chat Workspace Panel -->
+        <main class="chat-workspace">
+            <!-- Empty Chat State Screen -->
+            <div class="chat-empty-state" id="chatEmptyState">
+                <div class="empty-state-card">
+                    <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 9h12v2H6V9zm8 5H6v-2h8v2zm4-6H6V6h12v2z"/></svg>
+                    <h2 class="empty-state-title">Select a Chat to Start</h2>
+                    <p class="empty-state-desc">Experience the best features of WhatsApp and Telegram. Switch user profiles in the drawer to simulate chats with yourself!</p>
+                </div>
+            </div>
+
+            <!-- Chat Header -->
+            <div class="chat-header" id="chatHeader">
+                <div class="active-chat-details">
+                    <button class="btn-icon back-button" onclick="closeActiveChat()">
+                        <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+                    </button>
+                    <div class="chat-avatar-wrapper" style="width:40px; height:40px;">
+                        <img src="" alt="" class="chat-avatar" id="activeChatAvatar">
+                        <div class="avatar-placeholder" id="activeChatAvatarPlaceholder" style="width:100%; height:100%;">?</div>
+                    </div>
+                    <div class="active-chat-info">
+                        <div class="active-chat-name" id="activeChatName">Aria</div>
+                        <div class="active-chat-status" id="activeChatStatus">online</div>
+                    </div>
+                </div>
+                <div class="chat-header-actions">
+                    <button class="btn-icon" onclick="simulateVoiceCall()" title="Voice Call">
+                        <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                    </button>
+                    <button class="btn-icon" onclick="simulateVideoCall()" title="Video Call">
+                        <svg viewBox="0 0 24 24"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg>
+                    </button>
+                    <button class="btn-icon" onclick="clearActiveChatMessages()" title="Clear Chat">
+                        <svg viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Scrollable Messages Container -->
+            <div class="chat-messages" id="chatMessages">
+                <!-- Dynamically loaded message bubbles -->
+            </div>
+
+            <!-- Messages Input Tray Area -->
+            <div class="chat-input-tray" id="chatInputTray">
+                <!-- Self-destruct menu (initially hidden, dynamically shown) -->
+                <div class="self-destruct-selector" id="sdSelectorPanel" style="display:none;">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="#ff3b30"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 16h-2v-2h2v2zm0-4h-2V7h2v7z"/></svg>
+                    <span>Self-Destruct in: </span>
+                    <select id="sdTimerSelect" onchange="handleSdTimerChange()">
+                        <option value="0">Off</option>
+                        <option value="5">5 seconds</option>
+                        <option value="10">10 seconds</option>
+                        <option value="30">30 seconds</option>
+                    </select>
+                </div>
+
+                <div class="input-container">
+                    <button class="btn-icon" onclick="toggleAttachmentMenu()" title="Attach File/Location">
+                        <svg viewBox="0 0 24 24"><path d="M16.5 6v11.5c0 2.21-1.79 4-4 4s-4-1.79-4-4V5c0-3.31 2.69-6 6-6s6 2.69 6 6v11c0 4.42-3.58 8-8 8s-8-3.58-8-8V6h2v10c0 3.31 2.69 6 6 6s6-2.69 6-6V5c0-2.21-1.79-4-4-4s-4 1.79-4 4v12.5c0 1.1.9 2 2 2s2-.9 2-2V6h2z"/></svg>
+                    </button>
+                    <!-- Floating Attachment Menu mockup -->
+                    <div id="attachmentMenu" style="display:none; position:absolute; bottom:64px; left:16px; background:var(--bg-sidebar); border:1px solid var(--border-color); border-radius:var(--radius-md); box-shadow:var(--shadow-lg); padding:8px; z-index:10; display:flex; flex-direction:column; gap:6px;">
+                        <button onclick="shareFakeLocation()" style="border:none; background:transparent; display:flex; align-items:center; gap:8px; padding:6px 12px; font-size:13px; color:var(--text-main); cursor:pointer; width:100%; text-align:left;">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="var(--accent-color)"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                            Share GPS Location
+                        </button>
+                        <button onclick="shareFakeImage()" style="border:none; background:transparent; display:flex; align-items:center; gap:8px; padding:6px 12px; font-size:13px; color:var(--text-main); cursor:pointer; width:100%; text-align:left;">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="#4caf50"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+                            Share Photo
+                        </button>
+                    </div>
+
+                    <div class="chat-input-wrapper">
+                        <button class="btn-icon" style="padding:0; width:24px; height:24px;" onclick="insertEmoji('😊')" title="Emoji">
+                            <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 8 15.5 8 14 8.67 14 9.5s.67 1.5 1.5 1.5zm-7 0c.83 0 1.5-.67 1.5-1.5S9.33 8 8.5 8 7 8.67 7 9.5 7.67 11 8.5 11zm3.5 6.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5z"/></svg>
+                        </button>
+                        <textarea id="messageInput" placeholder="Write a message..." onkeydown="handleTextareaKeydown(event)"></textarea>
+                        <button class="btn-icon" style="padding:0; width:24px; height:24px;" onclick="toggleSdSelector()" title="Self-Destruct Timer">
+                            <svg viewBox="0 0 24 24" id="sdTimerButtonSvg"><path d="M15 1H9v2h6V1zm-4 13h2V8h-2v6zm8.03-6.61l1.42-1.42c-.43-.51-.9-.99-1.41-1.41l-1.42 1.42C16.07 4.74 14.12 4 12 4c-4.97 0-9 4.03-9 9s4.02 9 9 9 9-4.03 9-9c0-2.12-.74-4.07-1.97-5.61zM12 20c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"/></svg>
+                        </button>
+                    </div>
+
+                    <!-- Send button / Mic simulation -->
+                    <button class="btn-icon" style="background:var(--accent-color); color:var(--text-white); width:40px; height:40px;" id="sendBtn" onclick="sendMessage()" title="Send">
+                        <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" fill="currentColor"/></svg>
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Slide-out Settings & Theme customization Panel (Drawer) -->
+        <div class="settings-drawer" id="settingsDrawer">
+            <div class="settings-header">
+                <button class="btn-icon" onclick="toggleSettingsDrawer()">
+                    <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+                </button>
+                <div class="settings-title">Drawer Settings</div>
+            </div>
+            
+            <div class="settings-body">
+                <!-- User Profile Switcher section -->
+                <div>
+                    <h3 class="settings-section-title">Act As User (Switch Profile)</h3>
+                    <div class="user-switch-list" id="userSwitchList">
+                        <!-- Switch profiles dynamically -->
+                    </div>
+                </div>
+
+                <!-- Theme Accent Selection -->
+                <div>
+                    <h3 class="settings-section-title">Theme Presets</h3>
+                    <div class="theme-options">
+                        <button class="theme-btn active" id="themeBtnTeleblue" onclick="changeThemePreset('theme-teleblue')">
+                            <div class="theme-preview-dot dot-blue"></div>
+                            <span>Teleblue</span>
+                        </button>
+                        <button class="theme-btn" id="themeBtnTelegreen" onclick="changeThemePreset('theme-telegreen')">
+                            <div class="theme-preview-dot dot-green"></div>
+                            <span>Telegreen</span>
+                        </button>
+                        <button class="theme-btn" id="themeBtnCyberpunk" onclick="changeThemePreset('theme-cyberpunk')">
+                            <div class="theme-preview-dot dot-cyber"></div>
+                            <span>Cyberpunk</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Wallpaper Selection -->
+                <div>
+                    <h3 class="settings-section-title">Chat Wallpaper</h3>
+                    <div class="wallpaper-grid" id="wallpaperGrid">
+                        <!-- Clickable wall paper thumbs -->
+                    </div>
+                </div>
+                
+                <!-- Security Note -->
+                <div style="border-top:1px solid var(--border-color); padding-top:16px; margin-top:8px;">
+                    <h3 class="settings-section-title">Information</h3>
+                    <div style="font-size:12px; color:var(--text-muted); line-height:1.5;">
+                        OmniChat integrates Telegram's channel folders, interactive bots, and self-destruct timers with WhatsApp's layout, stories, and ticks.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fullscreen Story / Status Viewer Modal -->
+        <div class="modal-backdrop" id="storyModal">
+            <div class="story-modal-content">
+                <!-- Progress Bars at top -->
+                <div class="story-progress-bar" id="storyProgressContainer">
+                    <!-- Progress segments dynamically filled -->
+                </div>
+                <div class="story-header">
+                    <div class="story-user">
+                        <img src="" alt="" id="storyModalAvatar">
+                        <div class="story-user-details">
+                            <div class="story-user-name" id="storyModalName">Aria</div>
+                            <div class="story-time-stamp" id="storyModalTime">Just now</div>
+                        </div>
+                    </div>
+                    <button class="story-close" onclick="closeStory()">&times;</button>
+                </div>
+                <div class="story-body" onclick="nextStorySegment()">
+                    <img src="" alt="" class="story-image" id="storyModalImage">
+                    <div class="story-text-overlay" id="storyModalText">Check out this cool new project!</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- In-app Toast Notifications Container -->
+    <div id="toastContainer" style="position:fixed; bottom:24px; right:24px; z-index:9999; display:flex; flex-direction:column; gap:8px; pointer-events:none;"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>

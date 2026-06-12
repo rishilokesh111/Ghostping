@@ -1,0 +1,38 @@
+{
+  "userProfile": {
+    "displayName": "Rishi",
+    "pin": "FXMU-F73B",
+    "recoveryMnemonic": "quartz tiger galaxy banana winter clever shadow xenon palace doctor zebra forest",
+    "publicKey": "{\"crv\":\"P-256\",\"ext\":true,\"key_ops\":[],\"kty\":\"EC\",\"x\":\"N391yAkFSgeDtoVijZzOl0HuzJYzIQ7qCBvwfdggiwA\",\"y\":\"pMLIPE7TpSR4bZwDr6z8lfN5dKZC61sFjoG7ali0FSQ\"}",
+    "createdAt": "2026-06-12T12:24:49.005Z"
+  },
+  "chatsCount": 1,
+  "chats": [
+    {
+      "conversationId": "6a2c0553f3d0285623628455",
+      "type": "personal",
+      "name": null,
+      "participants": [
+        "ACX6-ZG48",
+        "FXMU-F73B"
+      ],
+      "peers": [
+        {
+          "_id": "6a2bfbbd43585b14eec07fad",
+          "displayName": "Rahul",
+          "pin": "ACX6-ZG48"
+        }
+      ],
+      "messages": [
+        {
+          "messageId": "6a2c055af3d028562362846b",
+          "senderPin": "ACX6-ZG48",
+          "text": "kV+IjvGfZ7Mqp7boAFD5rPnz",
+          "iv": "NOe5Yd1FTaM6MeG3",
+          "encrypted": true,
+          "timestamp": "2026-06-12T13:10:50.125Z"
+        }
+      ]
+    }
+  ]
+}

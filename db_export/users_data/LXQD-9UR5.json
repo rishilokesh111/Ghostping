@@ -1,0 +1,11 @@
+{
+  "userProfile": {
+    "displayName": "Rishi",
+    "pin": "LXQD-9UR5",
+    "recoveryMnemonic": "cherry harbor zebra yellow tiger mountain lemon doctor palace apple river forest",
+    "publicKey": "{\"crv\":\"P-256\",\"ext\":true,\"key_ops\":[],\"kty\":\"EC\",\"x\":\"dMsz--99S9c8ntOzuA79c1cTNpqQpAf9x2RBO-TpZ3c\",\"y\":\"Mmu0qC0MKyoMSnxZ0L95vqY_ylwmXBitdY-v0ITEDTU\"}",
+    "createdAt": "2026-06-12T12:10:04.009Z"
+  },
+  "chatsCount": 0,
+  "chats": []
+}
