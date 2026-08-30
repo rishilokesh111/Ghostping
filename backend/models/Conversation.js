@@ -23,6 +23,18 @@ const ConversationSchema = new mongoose.Schema({
     sparse: true, // Only enforces uniqueness if key is present
     index: true
   },
+  profilePhoto: {
+    type: String, // Base64 data URL
+    default: null
+  },
+  createdBy: {
+    type: String,
+    default: null
+  },
+  pausedBy: {
+    type: [String],
+    default: []
+  },
   createdAt: {
     type: Date,
     default: Date.now
@@ -32,13 +44,31 @@ const ConversationSchema = new mongoose.Schema({
   encryptedGroupKeys: {
     type: mongoose.Schema.Types.Mixed,
     default: {}
+  },
+  // Per-user custom nicknames for this connection: { [userPin]: customNickname }
+  nicknames: {
+    type: mongoose.Schema.Types.Mixed,
+    default: {}
+  },
+  // Shared relationship label and note for the connection (visible to both participants)
+  relationship: {
+    type: String,
+    trim: true,
+    default: null
+  },
+  relationshipNote: {
+    type: String,
+    trim: true,
+    default: null
+  },
+  // Per-user relationship labels fallback: { [userPin]: "Friends" }
+  relationships: {
+    type: mongoose.Schema.Types.Mixed,
+    default: {}
   }
 });
 
 // Create index to optimize finding conversations by participants
 ConversationSchema.index({ participants: 1 });
-
-const { registerSyncHooks } = require('../utils/syncExport');
-registerSyncHooks(ConversationSchema, 'conversations', 'Conversation');
 
 module.exports = mongoose.model('Conversation', ConversationSchema);

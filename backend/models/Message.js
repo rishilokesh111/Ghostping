@@ -24,13 +24,36 @@ const MessageSchema = new mongoose.Schema({
     type: Boolean,
     default: false  // true when text is E2EE ciphertext
   },
+  replyTo: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'Message',
+    default: null
+  },
+  status: {
+    type: String,
+    enum: ['sent', 'delivered', 'read'],
+    default: 'sent'
+  },
+  reactions: [
+    {
+      pin: { type: String, required: true },
+      emoji: { type: String, required: true }
+    }
+  ],
+  deletedForEveryone: {
+    type: Boolean,
+    default: false
+  },
+  deletedForUsers: [
+    { type: String }
+  ],
+  starredBy: [
+    { type: String }
+  ],
   timestamp: {
     type: Date,
     default: Date.now
   }
 });
-
-const { registerSyncHooks } = require('../utils/syncExport');
-registerSyncHooks(MessageSchema, 'messages', 'Message');
 
 module.exports = mongoose.model('Message', MessageSchema);

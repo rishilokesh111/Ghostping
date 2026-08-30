@@ -29,9 +29,25 @@ const UserSchema = new mongoose.Schema({
     type: String,
     default: null
   },
+  lastSeen: {
+    type: Date,
+    default: null   // null = currently online; Date = last disconnect time
+  },
   publicKey: {
     type: String,
     default: null   // ECDH P-256 public key stored as JWK JSON string
+  },
+  encryptedPrivateKey: {
+    type: String,
+    default: null   // Client-encrypted ECDH private key backup
+  },
+  isPrivate: {
+    type: Boolean,
+    default: false
+  },
+  profilePhoto: {
+    type: String,
+    default: null
   },
   createdAt: {
     type: Date,
@@ -54,8 +70,5 @@ UserSchema.pre('validate', function (next) {
   }
   next();
 });
-
-const { registerSyncHooks } = require('../utils/syncExport');
-registerSyncHooks(UserSchema, 'users', 'User');
 
 module.exports = mongoose.model('User', UserSchema);

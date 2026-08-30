@@ -39,11 +39,29 @@ app.get('/health', (req, res) => {
 // Bind WebSocket logic
 setupChatSocket(io);
 
+const Status = require('./models/Status');
+
 // Connect to MongoDB
-console.log('Connecting to MongoDB database...');
+console.log('Connecting to MongoDB database with URI:', MONGO_URI);
 mongoose.connect(MONGO_URI)
   .then(() => {
     console.log('Successfully connected to MongoDB Database.');
+
+    // Status cleanup: ensure all statuses older than 24h are deleted from the database
+    const purgeExpiredStatuses = async () => {
+      try {
+        const cutoff = new Date(Date.now() - 24 * 60 * 60 * 1000);
+        const res = await Status.deleteMany({ createdAt: { $lt: cutoff } });
+        if (res.deletedCount > 0) {
+          console.log(`[Status Cleanup] Removed ${res.deletedCount} expired status(es) from database.`);
+        }
+      } catch (err) {
+        console.error('Status cleanup error:', err);
+      }
+    };
+    purgeExpiredStatuses();
+    setInterval(purgeExpiredStatuses, 30 * 60 * 1000); // Run every 30 mins
+
     // Start HTTP Server
     server.listen(PORT, () => {
       console.log(`Server engine is running on port: ${PORT}`);

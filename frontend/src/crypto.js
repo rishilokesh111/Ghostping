@@ -1,3 +1,5 @@
+import { safeLocalStorage, safeSessionStorage } from './storageUtils';
+
 /**
  * GhostPing E2EE Crypto Utilities
  * Uses browser-native Web Crypto API (SubtleCrypto) — no external libraries.
@@ -113,11 +115,75 @@ const PRIVKEY_PREFIX = 'ghostping_privkey_';
 export async function storePrivateKey(pin, privateKey) {
   const jwkString = await exportPrivateKey(privateKey);
   try {
-    localStorage.setItem(`${PRIVKEY_PREFIX}${pin}`, jwkString);
+    safeLocalStorage.setItem(`${PRIVKEY_PREFIX}${pin}`, jwkString);
   } catch (e) {
-    // Quota exceeded or private browsing restriction — fall back to session only
     console.warn('[GhostPing E2EE] Could not persist private key to localStorage:', e);
-    sessionStorage.setItem(`${PRIVKEY_PREFIX}${pin}`, jwkString);
+  }
+  try {
+    safeSessionStorage.setItem(`${PRIVKEY_PREFIX}${pin}`, jwkString);
+  } catch (e) {}
+}
+
+/**
+ * Derive a 256-bit AES key from a PIN/passphrase to encrypt the private key backup.
+ */
+async function deriveBackupWrapKey(pin, mnemonic = '') {
+  const secret = `${pin}:${mnemonic || 'ghostping_salt_key'}`;
+  const enc = new TextEncoder();
+  const baseKey = await window.crypto.subtle.importKey(
+    'raw',
+    enc.encode(secret),
+    'PBKDF2',
+    false,
+    ['deriveKey']
+  );
+  const salt = enc.encode(`ghostping_backup_salt_${pin}`);
+  return window.crypto.subtle.deriveKey(
+    {
+      name: 'PBKDF2',
+      salt,
+      iterations: 100000,
+      hash: 'SHA-256'
+    },
+    baseKey,
+    { name: 'AES-GCM', length: 256 },
+    false,
+    ['encrypt', 'decrypt']
+  );
+}
+
+/**
+ * Encrypt private key JWK string for secure server-side backup.
+ */
+export async function backupEncryptPrivateKey(jwkString, pin, mnemonic) {
+  try {
+    const wrapKey = await deriveBackupWrapKey(pin, mnemonic);
+    const iv = window.crypto.getRandomValues(new Uint8Array(12));
+    const encoded = new TextEncoder().encode(jwkString);
+    const cipher = await window.crypto.subtle.encrypt({ name: 'AES-GCM', iv }, wrapKey, encoded);
+    return `${bufToBase64(iv)}:${bufToBase64(cipher)}`;
+  } catch (e) {
+    console.error('[GhostPing E2EE] Failed to encrypt private key backup:', e);
+    return null;
+  }
+}
+
+/**
+ * Decrypt private key JWK string from server-side backup.
+ */
+export async function backupDecryptPrivateKey(encryptedBackup, pin, mnemonic) {
+  try {
+    const parts = encryptedBackup.split(':');
+    if (parts.length !== 2) return null;
+    const [ivB64, cipherB64] = parts;
+    const wrapKey = await deriveBackupWrapKey(pin, mnemonic);
+    const iv = base64ToBuf(ivB64);
+    const cipher = base64ToBuf(cipherB64);
+    const decrypted = await window.crypto.subtle.decrypt({ name: 'AES-GCM', iv }, wrapKey, cipher);
+    return new TextDecoder().decode(decrypted);
+  } catch (e) {
+    console.error('[GhostPing E2EE] Failed to decrypt private key backup:', e);
+    return null;
   }
 }
 
@@ -127,8 +193,8 @@ export async function storePrivateKey(pin, privateKey) {
  */
 export async function loadPrivateKey(pin) {
   const jwkString =
-    localStorage.getItem(`${PRIVKEY_PREFIX}${pin}`) ||
-    sessionStorage.getItem(`${PRIVKEY_PREFIX}${pin}`);
+    safeLocalStorage.getItem(`${PRIVKEY_PREFIX}${pin}`) ||
+    safeSessionStorage.getItem(`${PRIVKEY_PREFIX}${pin}`);
   if (!jwkString) return null;
   try {
     return await importPrivateKey(jwkString);
@@ -140,14 +206,34 @@ export async function loadPrivateKey(pin) {
 
 /** Remove stored private key (called on account deletion). */
 export function removePrivateKey(pin) {
-  localStorage.removeItem(`${PRIVKEY_PREFIX}${pin}`);
-  sessionStorage.removeItem(`${PRIVKEY_PREFIX}${pin}`);
+  safeLocalStorage.removeItem(`${PRIVKEY_PREFIX}${pin}`);
+  safeSessionStorage.removeItem(`${PRIVKEY_PREFIX}${pin}`);
+}
+
+/**
+ * Extract / derive public CryptoKey object from a private CryptoKey.
+ * ECDH P-256 private key JWK contains x and y public parameters.
+ */
+export async function getPublicKeyFromPrivateKey(privateKey) {
+  const jwk = await window.crypto.subtle.exportKey('jwk', privateKey);
+  const publicJwk = {
+    kty: jwk.kty,
+    crv: jwk.crv,
+    x: jwk.x,
+    y: jwk.y
+  };
+  return window.crypto.subtle.importKey('jwk', publicJwk, ECDH_PARAMS, true, []);
 }
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
 function bufToBase64(buffer) {
-  return btoa(String.fromCharCode(...new Uint8Array(buffer)));
+  const bytes = new Uint8Array(buffer);
+  let binary = '';
+  for (let i = 0; i < bytes.byteLength; i++) {
+    binary += String.fromCharCode(bytes[i]);
+  }
+  return btoa(binary);
 }
 
 function base64ToBuf(b64) {
