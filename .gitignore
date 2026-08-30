@@ -1,5 +1,8 @@
 node_modules/
 .env
+.env.*
+*.env
+render.env
 .env.local
 .DS_Store
 dist/
